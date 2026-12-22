@@ -34,6 +34,24 @@ def to_utm(
     typer.echo(f"Northing : {utm.northing:,.2f} m")
 
 
+@app.command("to-dms")            
+def to_dms(
+    lat: float = typer.Option(..., help="Latitude desimal, mis. -7.7829"),
+    lon: float = typer.Option(..., help="Longitude desimal, mis. 110.3671"),
+) -> None:
+    """Konversi derajat desimal ke derajat-menit-detik."""
+    try:
+        lat_dms, lon_dms = Coordinate(lat, lon).to_dms()      
+    except ValueError as error:
+        typer.secho(f"Error: {error}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1)
+
+    typer.echo(f"Latitude  : {lat_dms}")                     
+    typer.echo(f"Longitude : {lon_dms}")                      
+
+
+@app.command("to-latlon")                                    
+
 @app.command("to-latlon")
 def to_latlon(
     easting: float = typer.Option(..., help="Easting dalam meter"),
