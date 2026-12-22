@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Supaya file test bisa `import converter` dan `import cli` dari folder utama project
+pythonpath = ["."]
+testpaths = ["tests"]
