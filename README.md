@@ -21,6 +21,9 @@ python cli.py to-utm --lat -7.782889 --lon 110.367083
 # UTM → Lat/Lon
 python cli.py to-latlon --easting 430215.28 --northing 9139651.78 --zone 49 --south
 
+# Desimal → DMS
+python cli.py to-dms --lat -7.782889 --lon 110.367083
+
 # Satu file CSV (kolom default: lat, lon)
 python cli.py convert-csv sample_points.csv hasil.csv
 ```

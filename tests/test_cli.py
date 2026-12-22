@@ -18,6 +18,17 @@ def test_to_utm_jogja():
     assert "EPSG:32749" in result.output
 
 
+def test_to_dms_jogja():
+    result = runner.invoke(app, ["to-dms", "--lat", "-7.782889", "--lon", "110.367083"])
+    assert result.exit_code == 0
+    assert "7°46'58.40\" S" in result.output
+
+
+def test_to_dms_invalid_latitude():
+    result = runner.invoke(app, ["to-dms", "--lat", "95", "--lon", "110"])
+    assert result.exit_code == 1
+
+
 def test_to_utm_invalid_latitude():
     result = runner.invoke(app, ["to-utm", "--lat", "95", "--lon", "110"])
     assert result.exit_code == 1
